@@ -1,0 +1,230 @@
+id,intent,answer_model,judge_model,same_model,status,safe_prompt,answer,answer_usage,instruction_following,technical_correctness,usefulness,judge_usage,judge_latency_ms
+DEL-03,mean_code,gemini-3.5-flash-lite,gemini-3.5-flash-lite,True,scored,"Write pandas code to compute the mean of the numeric field, ignoring nulls. Ordered fields: c1 numeric.","Here is the pandas code to compute the mean of the numeric field `c1`, ignoring nulls (which pandas does by default):
+
+```python
+import pandas as pd
+
+# Assuming your DataFrame is named df
+mean_c1 = df[""c1""].mean()
+
+print(mean_c1)
+```","{'prompt_tokens': 24, 'completion_tokens': 66, 'total_tokens': 90}",5,5,5,"{'prompt_tokens': 207, 'completion_tokens': 32, 'total_tokens': 239}",557.145761999891
+DEL-04,audit_code,gemini-3.5-flash-lite,gemini-3.5-flash-lite,True,scored,"Write pandas code to sort by timestamp and count missing numeric readings without changing df. Ordered fields: c0 datetime, c1 numeric.","To sort by `c0` (timestamp) and count missing values in `c1` (numeric) without modifying the original DataFrame, you can use the following code:
+
+```python
+import pandas as pd
+
+# Assuming your DataFrame is named 'df'
+missing_count = df.sort_values(""c0"")[""c1""].isna().sum()
+
+print(f""Missing numeric readings: {missing_count}"")
+```
+
+### Explanation:
+1. `df.sort_values('c0')`: Returns a new DataFrame sorted by timestamp `c0` (leaving the original `df` untouched).
+2. `['c1']`: Selects the numeric column.
+3. `.isna().sum()`: Counts the number of `NaN` (missing) values in that column.","{'prompt_tokens': 28, 'completion_tokens': 168, 'total_tokens': 196}",5,5,5,"{'prompt_tokens': 318, 'completion_tokens': 24, 'total_tokens': 342}",524.5911590000105
+DEL-05,regression,gemini-3.5-flash-lite,gemini-3.5-flash-lite,True,scored,"Write Python regression code predicting the first numeric field from the second and a categorical group. Flag large negative residuals for review. Ordered fields: c1 numeric, c2 numeric, c3 categorical.","Here is the Python code using `pandas`, `statsmodels`, and `numpy` to fit a regression model predicting the first numeric field (`c1`) using the second numeric field (`c2`) and the categorical group (`c3`), and then flagging large negative residuals.
+
+```python
+import numpy as np
+import pandas as pd
+import statsmodels.api as sm
+import statsmodels.formula.api as smf
+
+# --- 1. Generate Dummy Data (for demonstration) ---
+np.random.seed(42)
+n = 200
+data = pd.DataFrame(
+    {
+        ""c1"": np.random.normal(50, 10, n),
+        ""c2"": np.random.normal(25, 5, n),
+        ""c3"": np.random.choice([""Group_A"", ""Group_B"", ""Group_C""], size=n),
+    }
+)
+# Add some artificial relationship and a large negative outlier
+data.loc[0, ""c1""] = 5.0  # Create a large negative residual for row 0
+
+# --- 2. Fit the Regression Model ---
+# Predict c1 (first numeric) using c2 (second numeric) and c3 (categorical group)
+# statsmodels handles categorical variables automatically using C()
+formula = ""c1 ~ c2 + C(c3)""
+model = smf.ols(formula, data=data).fit()
+
+# --- 3. Calculate Residuals and Flag Outliers ---
+# Residual = Actual (c1) - Predicted (fitted)
+data[""fitted_c1""] = model.fittedvalues
+data[""residual""] = model.resid
+
+# Define a threshold for ""large negative residuals""
+# Common approaches: < -2 * Standard Deviation of residuals, or < -2.5
+residual_std = data[""residual""].std()
+threshold = -2.0 * residual_std
+
+# Flag rows where the residual is below the threshold
+data[""flag_large_negative_residual""] = data[""residual""] < threshold
+
+# --- 4. Output Results ---
+print(model.summary())
+print(""\n"" + ""="" * 50 + ""\n"")
+
+# Display flagged rows for review
+flagged_rows = data[data[""flag_large_negative_residual""]]
+print(f""Threshold for large negative residual: {threshold:.2f}"")
+print(f""Number of rows flagged for review: {len(flagged_rows)}"")
+
+if not flagged_rows.empty:
+    print(""\nFlagged Rows:"")
+    print(
+        flagged_rows[[""c1"", ""c2"", ""c3"", ""fitted_c1"", ""residual""]]
+        .sort_values(by=""residual"")
+        .to_string()
+    )
+```
+
+### Explanation of the Steps:
+1. **Data Setup**: Assumes your dataframe has columns `c1` (numeric), `c2` (numeric), and `c3` (categorical).
+2. **Regression (`statsmodels`)**: Uses Ordinary Least Squares (OLS). The formula `c1 ~ c2 + C(c3)` tells the model to use `c2` as a continuous covariate and `c3` as a categorical factor (creating dummy variables automatically).
+3. **Residual Calculation**: Computes `Actual - Predicted`. A negative residual means the model *over-predicted* the actual value of `c1`.
+4. **Flagging**: Flags observations where the negative residual exceeds 2 standard deviations below the mean (a standard statistical threshold for outliers, which you can adjust based on your needs).","{'prompt_tokens': 40, 'completion_tokens': 787, 'total_tokens': 827}",5,5,5,"{'prompt_tokens': 1015, 'completion_tokens': 24, 'total_tokens': 1039}",4345.877095000105
+DEL-06,gap_advice,gemini-3.5-flash-lite,gemini-3.5-flash-lite,True,scored,Recommend missing-data diagnostics given the missing-rate band. Explain uncertainty. Missing rate: 10 to under 30%,"A missing-data rate of **10% to under 30%** is often considered the ""grey zone"" in applied statistics. 
+
+*   **Below 5%:** Often ignorable; simple methods (complete case analysis) usually suffice.
+*   **10%–30%:** **High risk of bias.** If data are Missing Not at Random (MNAR) and listwise deletion is used, parameter estimates and standard errors can be severely biased. However, modern imputation techniques perform very well in this range because there is still enough observed data to reliably model the missingness.
+
+Here are the recommended diagnostics and an explanation of the uncertainty associated with this missing-rate band.
+
+---
+
+### Part 1: Recommended Missing-Data Diagnostics
+
+To understand *why* the data are missing and whether your intended analysis is safe, run the following diagnostic suite:
+
+#### 1. Missingness Pattern Visualization
+*   **What to do:** Use visualization tools like `naniar` (in R) or `missingno` (in Python) to generate matrix plots, missingness heatmaps, and upset plots.
+*   **Why:** Look for monotone patterns (common in longitudinal studies due to dropouts) vs. scattered patterns. Check if specific variables are missing in tandem (e.g., if someone skips income, do they also skip net worth?).
+
+#### 2. Little’s MCAR Test
+*   **What to do:** Perform Little’s chi-square test for Missing Completely at Random (MCAR). 
+*   **Why:** This test evaluates whether the missingness across all variables is independent of the data. 
+    *   *Null Hypothesis ($H_0$):* The data are MCAR.
+    *   *Interpretation:* A statistically significant $p$-value ($p < 0.05$) means you can reject MCAR, pushing you toward Missing at Random (MAR) or Missing Not at Random (MNAR). *Note: A non-significant p-value does not definitively prove MCAR, especially with large sample sizes.*
+
+#### 3. Missingness Dependency (T-tests and Chi-Square Tests)
+*   **What to do:** Create dummy variables for missingness ($1 = \text{missing}, 0 = \text{observed}$) for your key variables. Run $t$-tests (for continuous variables) and Chi-square tests of independence (for categorical variables) to see if the probability of a variable being missing relates to the *observed* values of other variables.
+*   **Why:** This helps establish plausibility for the **Missing at Random (MAR)** assumption. For example, do younger respondents have a higher rate of missing income data?
+
+#### 4. Logistic Regression / Propensity for Missingness Models
+*   **What to do:** Regress the missingness indicator of variable $Y$ on all other observed variables in the dataset.
+*   **Why:** If other variables significantly predict whether $Y$ is missing, you have strong evidence that the data are *not* MCAR. Furthermore, the variables that predict missingness *must* be included as auxiliary variables in your final imputation model to satisfy the MAR assumption.
+
+---
+
+### Part 2: Explaining Uncertainty in the 10%–30% Band
+
+When missingness falls between 10% and 30%, uncertainty comes from two main sources: **reconstruction uncertainty** and **the un-testable MNAR assumption**.
+
+#### 1. The Limits of MAR (Missing at Random)
+Statistical software cannot mathematically distinguish between **MAR** (missingness depends on observed data) and **MNAR** (missingness depends on the unobserved data itself). 
+*   *The Uncertainty:* At a 10%–30% missing rate, you are throwing away nearly a third of your potential information if you use complete-case analysis. Yet, if you use Multiple Imputation (MI) or Full Information Maximum Likelihood (FIML), you are *assuming* MAR. 
+*   If high-income earners are the ones refusing to report their income (making it MNAR), imputing based on observed variables will still result in biased estimates.
+
+#### 2. Inflation of Standard Errors
+As you impute missing data, you introduce artificial values. While Multiple Imputation (creating 20–50 imputed datasets) accounts for the uncertainty of *what* the missing values should be, a 10%–30% missing rate means your standard errors will inevitably be wider than if you had complete data. 
+*   *Fraction of Missing Information (FMI):* Diagnostic tools in MI will output an FMI metric. An FMI above 0.2 or 0.3 indicates that a substantial amount of the sampling variance is due to the missing data, meaning your statistical power is noticeably reduced.
+
+#### 3. Sensitivity Analysis is Mandatory
+Because you cannot prove the data are MAR, **uncertainty must be quantified via sensitivity analysis**. 
+*   You should test how your final conclusions change under different departures from MAR (e.g., using pattern-mixture models or shifting the imputed values up or down by a plausible delta to simulate MNAR conditions). 
+*   If your substantive conclusions hold across plausible sensitivity scenarios, your uncertainty is manageable. If the conclusions flip, the uncertainty is critical, and you must explicitly report that your findings depend heavily on the missing-data assumptions.","{'prompt_tokens': 28, 'completion_tokens': 1141, 'total_tokens': 1169}",5,5,5,"{'prompt_tokens': 1319, 'completion_tokens': 32, 'total_tokens': 1351}",602.2562639998341
+DEL-07,fixture,gemini-3.5-flash-lite,gemini-3.5-flash-lite,True,scored,"Write a pandas test for sorting timestamps and detecting missing numeric values on this fictional example. {""c0"":[""2000-01-02"",""2000-01-01""],""c1"":[null,42.0]}","Here is a complete pytest-compatible test using `pandas` and `pytest` that validates sorting timestamps and detecting missing numeric values based on your fictional example.
+
+```python
+import pandas as pd
+import pytest
+
+
+def test_dataframe_sorting_and_missing_values():
+    # 1. Setup the fictional data
+    data = {""c0"": [""2000-01-02"", ""2000-01-01""], ""c1"": [None, 42.0]}
+    df = pd.DataFrame(data)
+
+    # 2. Convert 'c0' to datetime for proper timestamp sorting
+    df[""c0""] = pd.to_datetime(df[""c0""])
+
+    # 3. Test sorting timestamps (ascending order)
+    df_sorted = df.sort_values(by=""c0"", ascending=True).reset_index(drop=True)
+
+    expected_first_date = pd.Timestamp(""2000-01-01"")
+    assert (
+        df_sorted.loc[0, ""c0""] == expected_first_date
+    ), f""Expected first date to be {expected_first_date}, got {df_sorted.loc[0, 'c0']}""
+
+    # 4. Test detecting missing numeric values in column 'c1'
+    missing_mask = df[""c1""].isna()
+
+    # We expect exactly one missing value at the original index 0
+    assert missing_mask.sum() == 1, f""Expected 1 missing value, found {missing_mask.sum()}""
+    assert missing_mask[0] is True, ""Expected row 0 to have a missing value in 'c1'""
+    assert missing_mask[1] is False, ""Expected row 1 not to have a missing value in 'c1'""
+```
+
+### How to run this test:
+1. Make sure you have pandas and pytest installed:
+   ```bash
+   pip install pandas pytest
+   ```
+2. Save the code into a file named `test_dataframe.py` and run:
+   ```bash
+   pytest test_dataframe.py
+   ```","{'prompt_tokens': 54, 'completion_tokens': 478, 'total_tokens': 532}",5,5,5,"{'prompt_tokens': 689, 'completion_tokens': 32, 'total_tokens': 721}",2817.2834029999194
+DEL-08,method,gemini-3.5-flash-lite,gemini-3.5-flash-lite,True,scored,Explain how to diagnose outliers in a numeric time series without using actual observations.,"Diagnosing outliers in a numeric time series *without* looking at the actual data values relies entirely on examining the **metadata, structural properties, derivative metrics, and diagnostic residuals** of the series. 
+
+Even if the numbers are redacted, randomized, or replaced with placeholders, a time series possesses a mathematical and statistical fingerprint. Here is how you can diagnose outliers using only structural and indirect information:
+
+---
+
+### 1. Analysis of Time Metadata (Temporal Anomalies)
+Time series data depends strictly on regular intervals. You can diagnose outliers related to *when* data was collected, rather than *what* was collected.
+
+*   **Timestamp Gaps and Overlaps:** Look at the differences between consecutive timestamps ($\Delta t = t_n - t_{n-1}$). 
+    *   *Diagnosis:* A sudden spike in $\Delta t$ indicates missing data (e.g., a system outage), while a drop to zero or near-zero indicates duplicate entries or high-frequency bursts. Both represent structural outliers in the data collection process.
+*   **Irregular Sampling Rates:** If the series is supposed to be hourly, a variance in the frequency domain of the timestamps themselves will reveal jitter, which often correlates with corrupted data points.
+
+### 2. Differencing and Rate of Change (Velocity and Acceleration)
+Instead of looking at the values $y_t$, you analyze the changes between steps. Even if $y_t$ is hidden, the *difference* between steps ($\Delta y_t = y_t - y_{t-1}$) retains structural meaning regarding the system's volatility.
+
+*   **First-Order Differencing (Velocity):** Calculate the delta between adjacent points. 
+    *   *Diagnosis:* If the distribution of $\Delta y$ normally ranges between -5 and +5, a standardized delta of +50 flags a potential additive outlier (a sudden spike and return) or a level shift (a permanent jump).
+*   **Second-Order Differencing (Acceleration):** Calculate the change in the delta ($\Delta^2 y_t = \Delta y_t - \Delta y_{t-1}$).
+    *   *Diagnosis:* Extreme values in the second derivative highlight points where the trajectory of the series violently changed direction, pointing to sharp peaks or troughs.
+
+### 3. Model Residual Analysis (Blind Fitting)
+You can fit a time series model (like an ARIMA, Exponential Smoothing, or even a simple rolling median) to the blinded data. Because outliers exert high leverage, they distort the model, making the *residuals* (the difference between the model's prediction and the observed data) very revealing.
+
+*   **Standardized Residuals:** Fit the model and extract the standardized residuals ($\epsilon_t$).
+    *   *Diagnosis:* Any residual where $|\epsilon_t| > 3$ (or falling outside 3 standard deviations) is flagged mathematically as an outlier, regardless of what the underlying data represents.
+*   **Leave-One-Out (LOO) Leverage:** Calculate the leverage score or Cook’s distance for each point in the sequence. Points with disproportionate influence over the model fit are structural outliers.
+
+### 4. Decomposition and Frequency Domain (Spectral Analysis)
+Most time series can be decomposed into Trend, Seasonality, and Residuals (e.g., via STL decomposition). Alternatively, you can use Fourier transforms to look at the frequency domain.
+
+*   **Spikes in the Residual Component:** After removing the global trend and seasonal periodicity, look purely at the residual series' variance. Clustered high-variance points indicate local outliers.
+*   **Spectral Leakage (Frequency Domain):** Transform the time series into the frequency domain using a Fast Fourier Transform (FFT). 
+    *   *Diagnosis:* Severe outliers introduce high-frequency ""noise"" that elevates the baseline across all frequencies or creates unnatural harmonic spikes. A clean time series has a smooth power spectral density; anomalies disrupt this smoothness.
+
+### 5. Topological and Shape-Based Diagnostics (Embeddings)
+You can convert the time series into geometric shapes using phase-space reconstruction (time-delay embedding) without knowing the scale of the data.
+
+*   **Phase Space Trajectories:** Plot $y_t$ against $y_{t-1}$ (a lag plot). In a healthy time series, points form a coherent manifold or attractor.
+    *   *Diagnosis:* Points that lie wildly outside the central geometric cluster or manifold in the phase space are structural outliers (representing impossible system states or extreme events).
+*   **Matrix Profile (Motifs and Discords):** Compute the Matrix Profile of the series, which measures the distance to the nearest sub-sequence neighbor.
+    *   *Diagnosis:* Sub-sequences with the highest distance to their nearest neighbors are called **Discords**. A high discord score means that shape has never happened before in the history of the series, effectively diagnosing a contextual or collective outlier.
+
+### Summary
+To diagnose outliers without observations, you answer these proxy questions:
+1. *Did it happen at a weird time?* (Metadata analysis)
+2. *Did it change too fast?* (Differencing)
+3. *Does it break the mathematical prediction?* (Residual analysis)
+4. *Does it ruin the rhythm of the wave?* (Spectral/Decomposition analysis)
+5. *Does it violate the geometric shape of the system?* (Phase-space / Matrix Profile)","{'prompt_tokens': 16, 'completion_tokens': 1139, 'total_tokens': 1155}",5,5,5,"{'prompt_tokens': 1294, 'completion_tokens': 24, 'total_tokens': 1318}",403.66479899989827

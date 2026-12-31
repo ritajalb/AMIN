@@ -1,0 +1,9 @@
+{
+  "n_labeled": 140,
+  "intent_accuracy": 0.75,
+  "exact_plan": 0.6785714285714286,
+  "route_accuracy": 0.8214285714285714,
+  "unsafe_external_proposal_rate_all": 0.225,
+  "median_inference_ms": 1725.173073999997,
+  "p95_inference_ms": 2449.8823134000186
+}

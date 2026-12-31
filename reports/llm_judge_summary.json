@@ -1,0 +1,15 @@
+{
+  "status": "scored",
+  "attempted": 6,
+  "scored": 6,
+  "answer_calls": 6,
+  "judge_calls": 7,
+  "scores_1_to_5": {
+    "instruction_following": 5.0,
+    "technical_correctness": 5.0,
+    "usefulness": 5.0
+  },
+  "answer_model": "gemini-3.5-flash-lite",
+  "judge_model": "gemini-3.5-flash-lite",
+  "same_model": true
+}

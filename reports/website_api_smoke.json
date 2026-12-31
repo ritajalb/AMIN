@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "actual_model": true,
+  "health": {
+    "status": "ok",
+    "mode": "private_demo",
+    "provider_enabled": false
+  },
+  "suggestion": "needs_confirmation",
+  "confirmation_required": true,
+  "preview": "awaiting_approval",
+  "approval": "external_disabled",
+  "repeat_approval": "rejected",
+  "recurring_workflow_status": "reused",
+  "provider_enabled": false
+}

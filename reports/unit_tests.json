@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "mock_cases": 20,
+  "approval_policy_and_cancel": "PASS",
+  "api_and_repeated_workflow": "PASS",
+  "mock_judge": "PASS",
+  "real_gpu_and_real_judge": "not tested by these unit tests"
+}

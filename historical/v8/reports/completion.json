@@ -1,0 +1,10 @@
+{
+  "routing_cases_run": 160,
+  "workflow_cases_run": 40,
+  "selected_adapter": "dpo",
+  "full_200": true,
+  "real_external_statuses": [
+    "skipped"
+  ],
+  "scope": "synthetic; oracle confirmation; simulated transport except optional real sample; no new training"
+}

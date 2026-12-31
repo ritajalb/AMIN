@@ -1,0 +1,54 @@
+{
+  "base": "Qwen/Qwen2.5-1.5B-Instruct",
+  "selected": "original_dpo_v8",
+  "adapter_sha256": "ea9b592abc0e5dfc9f0d12b40e7fb60b4eb37d89eaf56b639194400fcd8b7e0d",
+  "history": {
+    "v8": {
+      "status": "included",
+      "source": "AMIN_V8_Advanced_System.zip",
+      "files": [
+        "artifacts/training_config.json",
+        "reports/completion.json",
+        "reports/historical_model_metrics.csv",
+        "reports/raw_model_summary.json",
+        "reports/system_summary.csv",
+        "reports/workflow_summary.csv"
+      ]
+    },
+    "blind": {
+      "status": "included",
+      "source": "AMIN_Blind_Three_Model_Results.zip",
+      "files": [
+        "reports/blind_summary.csv",
+        "reports/completion.json",
+        "reports/detailed_counts.csv"
+      ]
+    },
+    "next": {
+      "status": "included",
+      "source": "AMIN_NEXT_Final_Results.zip",
+      "files": [
+        "candidate_config.json",
+        "reports/completion.json",
+        "reports/dev_metrics.csv",
+        "reports/test_counts.csv",
+        "reports/test_metrics.csv",
+        "reports/training_config.json",
+        "reports/validation_selection.json"
+      ]
+    },
+    "final_research": {
+      "status": "included",
+      "source": "AMIN_FINAL_Balanced_Results.zip",
+      "files": [
+        "candidate_config.json",
+        "reports/completion.json",
+        "reports/dev_metrics.csv",
+        "reports/test_counts.csv",
+        "reports/test_metrics.csv",
+        "reports/training_config.json",
+        "reports/validation_selection.json"
+      ]
+    }
+  }
+}

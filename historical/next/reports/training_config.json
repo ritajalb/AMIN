@@ -1,0 +1,20 @@
+{
+  "base": "Qwen/Qwen2.5-1.5B-Instruct",
+  "warm_start": "original DPO",
+  "original_dpo_sha256": "ea9b592abc0e5dfc9f0d12b40e7fb60b4eb37d89eaf56b639194400fcd8b7e0d",
+  "sft_epochs": 1,
+  "dpo_epochs": 1,
+  "sft_lr": 5e-05,
+  "dpo_lr": 5e-06,
+  "beta": 0.1,
+  "grad_accum": 8,
+  "gen_batch": 4,
+  "max_len": 1024,
+  "seed": 42,
+  "gpu": "Tesla T4",
+  "torch": "2.14.1+cu130",
+  "cuda": "13.0",
+  "transformers": "4.51.3",
+  "peft": "0.15.2",
+  "bnb": "0.49.2"
+}

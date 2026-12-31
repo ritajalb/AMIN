@@ -1,0 +1,10 @@
+{
+  "base": "Qwen/Qwen2.5-1.5B-Instruct",
+  "selected": "NEXT_SFT_start",
+  "prompt_version": "next-v1",
+  "selected_on": "dev",
+  "test_regression_flag": true,
+  "original_untouched": true,
+  "external_calls": 0,
+  "status": "Keep stable V8"
+}

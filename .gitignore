@@ -1,0 +1,42 @@
+# Workstation and Python environments
+.DS_Store
+._*
+.vscode/
+.idea/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.venv/
+venv/
+.cache/
+*.log
+
+# Credentials, workflow metadata and local data
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*credentials*.json
+*.sqlite*
+*.db
+*.db-*
+uploads/
+private/
+*.csv
+!site/demo.csv
+!demo/AMIN_Energy_2026-0[12].csv
+!reports/*.csv
+!mac_results/cases.csv
+!historical/**/reports/*.csv
+
+# Do not commit downloaded base models or archives
+*.zip
+*.tar.gz
+*.bin
+*.gguf
+*.safetensors
+!artifacts/selected_adapter/adapter_model.safetensors

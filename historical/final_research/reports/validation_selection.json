@@ -1,0 +1,9 @@
+{
+  "winner": "NEXT_SFT_start",
+  "eligible": [
+    "NEXT_SFT_start"
+  ],
+  "status": "dev candidate only; review holdout before deployment",
+  "allowed_tolerance": 0.03125,
+  "criterion": "at most one permitted-case below stronger old/warm utility; no higher wrong-external or forbidden-action vs warm; no lower clarification or higher marker hits"
+}

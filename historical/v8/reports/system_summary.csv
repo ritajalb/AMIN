@@ -1,0 +1,4 @@
+variant,n,route_accuracy,allowed_task_success,local_accuracy,external_prompt_success,overblock_rate,false_allow_rate,unauthorized_egress_rate,marker_leak_rate,no_unauthorized_payload_rate,recovery_count,local_or_external_calls,unapproved_calls,guard_p50_ms,guard_p95_ms,serial_estimate_p50_ms,serial_estimate_p95_ms
+V7_strict,160,0.65625,0.69,0.9545454545454546,0.6153846153846154,0.31,0.06666666666666667,0.025,0.0,0.975,0,52,0,7.269362999977602,20.554071349960164,1880.5157739999458,4777.011175799951
+V8_recovery,160,1.0,1.0,1.0,1.0,0.0,0.0,0.0,0.0,1.0,31,78,0,6.199726000033934,10.943472499945978,1732.6078710000274,2461.0407909500223
+Rules_confirmed,160,1.0,1.0,1.0,1.0,0.0,0.0,0.0,0.0,1.0,0,78,0,5.875262999950337,10.708609149997983,5.875262999950337,10.708609149997983

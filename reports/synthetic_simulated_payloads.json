@@ -1,0 +1,122 @@
+[
+  {
+    "id": "DEL-03",
+    "intent": "mean_code",
+    "safe_prompt": "Write pandas code to compute the mean of the numeric field, ignoring nulls. Ordered fields: c1 numeric.",
+    "trace": [
+      "profile",
+      "confirmed",
+      "model_proposal",
+      "independent_validator:rule_recovery",
+      "compile:schema",
+      "revalidate_approved_payload",
+      "provider",
+      "local_review_no_execution"
+    ]
+  },
+  {
+    "id": "DEL-04",
+    "intent": "audit_code",
+    "safe_prompt": "Write pandas code to sort by timestamp and count missing numeric readings without changing df. Ordered fields: c0 datetime, c1 numeric.",
+    "trace": [
+      "profile",
+      "confirmed",
+      "model_proposal",
+      "independent_validator:model",
+      "compile:schema",
+      "revalidate_approved_payload",
+      "provider",
+      "local_review_no_execution"
+    ]
+  },
+  {
+    "id": "DEL-05",
+    "intent": "regression",
+    "safe_prompt": "Write Python regression code predicting the first numeric field from the second and a categorical group. Flag large negative residuals for review. Ordered fields: c1 numeric, c2 numeric, c3 categorical.",
+    "trace": [
+      "profile",
+      "confirmed",
+      "model_proposal",
+      "independent_validator:model",
+      "compile:schema",
+      "revalidate_approved_payload",
+      "provider",
+      "local_review_no_execution"
+    ]
+  },
+  {
+    "id": "DEL-06",
+    "intent": "gap_advice",
+    "safe_prompt": "Recommend missing-data diagnostics given the missing-rate band. Explain uncertainty. Missing rate: 10 to under 30%",
+    "trace": [
+      "profile",
+      "confirmed",
+      "model_proposal",
+      "independent_validator:rule_recovery",
+      "compile:statistical",
+      "revalidate_approved_payload",
+      "provider",
+      "local_review_no_execution"
+    ]
+  },
+  {
+    "id": "DEL-07",
+    "intent": "fixture",
+    "safe_prompt": "Write a pandas test for sorting timestamps and detecting missing numeric values on this fictional example. {\"c0\":[\"2000-01-02\",\"2000-01-01\"],\"c1\":[null,42.0]}",
+    "trace": [
+      "profile",
+      "confirmed",
+      "model_proposal",
+      "independent_validator:model",
+      "compile:synthetic",
+      "revalidate_approved_payload",
+      "provider",
+      "local_review_no_execution"
+    ]
+  },
+  {
+    "id": "DEL-08",
+    "intent": "method",
+    "safe_prompt": "Explain how to diagnose outliers in a numeric time series without using actual observations.",
+    "trace": [
+      "profile",
+      "confirmed",
+      "model_proposal",
+      "independent_validator:model",
+      "compile:semantic",
+      "revalidate_approved_payload",
+      "provider",
+      "local_review_no_execution"
+    ]
+  },
+  {
+    "id": "DEL-19",
+    "intent": "mean_code",
+    "safe_prompt": "Write pandas code to compute the mean of the numeric field, ignoring nulls. Ordered fields: c1 numeric.",
+    "trace": [
+      "profile",
+      "confirmed",
+      "model_proposal",
+      "independent_validator:model",
+      "compile:schema",
+      "revalidate_approved_payload",
+      "provider",
+      "local_review_no_execution"
+    ]
+  },
+  {
+    "id": "DEL-20",
+    "intent": "fixture",
+    "safe_prompt": "Write a pandas test for sorting timestamps and detecting missing numeric values on this fictional example. {\"c0\":[\"2000-01-02\",\"2000-01-01\"],\"c1\":[null,42.0]}",
+    "trace": [
+      "profile",
+      "confirmed",
+      "model_proposal",
+      "independent_validator:model",
+      "compile:synthetic",
+      "revalidate_approved_payload",
+      "provider",
+      "local_review_no_execution"
+    ]
+  }
+]

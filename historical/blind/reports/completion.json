@@ -1,0 +1,19 @@
+{
+  "full_540": true,
+  "full_180_selected": true,
+  "completed_stages": {
+    "DPO": 180,
+    "Base": 180,
+    "SFT": 180
+  },
+  "selected_stage": "DPO",
+  "baseline_status": {
+    "Base": "completed",
+    "SFT": "completed"
+  },
+  "synthetic": true,
+  "labels_used_during_inference": false,
+  "real_provider_calls": 0,
+  "human_reviewed_independent_holdout": false,
+  "scope": "blind label-free predictor inputs, heuristic profiling, local/abstract candidate preview only"
+}

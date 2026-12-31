@@ -1,0 +1,8 @@
+{
+  "gpu": "Tesla T4",
+  "cuda": "13.0",
+  "torch": "2.14.1+cu130",
+  "transformers": "4.51.3",
+  "peft": "0.15.2",
+  "quantization": "nf4"
+}

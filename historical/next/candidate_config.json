@@ -1,0 +1,10 @@
+{
+  "base": "Qwen/Qwen2.5-1.5B-Instruct",
+  "selected": "Old_DPO_original",
+  "prompt_version": "original-v6",
+  "selected_on": "dev",
+  "test_regression_flag": false,
+  "original_untouched": true,
+  "external_calls": 0,
+  "status": "research candidate only; independently confirm intent and test integration"
+}

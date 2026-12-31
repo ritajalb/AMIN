@@ -1,0 +1,10 @@
+{
+  "full_sft_examples": 480,
+  "full_dpo_pairs": 200,
+  "dev_predictions": 320,
+  "test_predictions": 640,
+  "selected": "NEXT_SFT_start",
+  "test_regression_flag": true,
+  "no_real_external_calls": true,
+  "original_v8_unchanged": true
+}

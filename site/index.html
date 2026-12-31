@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>أمين | مساحة التحليل</title>
+<link rel="icon" href="/site/mark.svg">
+<link rel="stylesheet" href="/site/style.css">
+<script src="/site/app.js" defer></script>
+</head>
+<body>
+<header><div class="wrap bar">
+<div class="brand"><img src="/site/mark.svg" width="40" height="44" alt="">أمين</div>
+<nav><button id="home" class="active">مساحة التحليل</button><button id="saved">التحليلات الدورية</button></nav>
+<span id="connect" class="live"><b></b> تشغيل محلي</span>
+</div></header>
+<main class="wrap">
+<div class="intro"><div><h1 id="title">تحليل جديد</h1><p id="subtitle">ابدأ بملف بيانات، وراجع خطة التحليل قبل تنفيذها.</p></div>
+<button id="about" class="outline"><i data-icon="shield"></i> كيف يعمل أمين؟</button></div>
+<div class="grid">
+<div class="card panel">
+<section id="inputStep">
+<div class="row"><h2><i data-icon="file"></i> ملف البيانات</h2><button id="sample" class="link"><i data-icon="table"></i>استخدم مثالًا تجريبيًا</button></div>
+<input id="file" type="file" accept=".csv,text/csv" hidden>
+<button id="drop"><i data-icon="upload"></i><strong>اسحب ملف CSV هنا أو <em>اختر ملفًا</em></strong><small>بترميز UTF-8 وحتى ١٠٠ ألف صف و٤٠ عمودًا</small></button>
+<div id="fileInfo" hidden><i data-icon="file"></i><div><strong id="filename" dir="auto"></strong><small id="meta"></small></div><button id="clear" class="icon" aria-label="إزالة الملف"><i data-icon="close"></i></button></div>
+<div id="analysis">
+<label for="question"><h2><i data-icon="chat"></i> ما الذي تريد تحليله؟</h2></label>
+<textarea id="question" rows="3" maxlength="1800" placeholder="مثال: احسب متوسط القراءات وتجاهل القيم الفارغة."></textarea>
+<div class="chips"><button data-example="mean">حساب المتوسط</button><button data-example="missing">القيم الناقصة</button><button data-example="audit_code">كتابة كود بايثون</button><button data-example="raw">اختبار الحظر</button></div>
+<button class="primary full" id="suggest">اقتراح خطة التحليل <i data-icon="arrow"></i></button>
+</div>
+<div id="workflow" hidden><h2>تحليلات محفوظة</h2><p>اختر ملفًا جديدًا لتكرار التحليل على جهازك. يُحفظ اسم التحليل وأدوار الأعمدة والعمليات فقط.</p><div id="list"></div><button id="new" class="primary full">إنشاء تحليل دوري</button></div>
+</section>
+<section id="reviewStep" hidden>
+<div class="row"><h2 id="reviewTitle">مراجعة الخطة</h2><button class="link back">رجوع</button></div>
+<p id="proposal" class="notice"></p>
+<div id="task"><label for="intent">اختر المهمة بنفسك</label><select id="intent"></select><small id="needed"></small></div>
+<div id="saveFields" hidden><label for="name">اسم التحليل</label><input id="name" maxlength="100" placeholder="مثال: تقرير القراءات الأسبوعي">
+<div id="ops"><label><input type="checkbox" value="mean" checked>المتوسط</label><label><input type="checkbox" value="missing" checked>عدد القيم الناقصة</label><label><input type="checkbox" value="audit">تدقيق التاريخ والقيم</label></div></div>
+<h3>أدوار الأعمدة</h3><small>اترك أي عمود غير مطلوب خاصًا. لا يمكن تعيين الدور نفسه مرتين.</small>
+<div id="mapping"></div>
+<label class="check"><input type="checkbox" id="checked">راجعت المهمة والأعمدة وأؤكد اختياري.</label>
+<button id="preview" class="primary full">تأكيد الخطة والمتابعة</button>
+</section>
+<section id="resultStep" hidden aria-live="polite">
+<div class="row"><h2 id="resultTitle"></h2><button class="link back">العودة للبداية</button></div>
+<p id="reason" class="notice"></p><div id="values"></div>
+<div id="outgoing" hidden>
+<h3>معاينة النص المجرّد</h3><pre id="prompt" dir="ltr"></pre>
+<button class="outline" id="copy">نسخ النص المجرّد</button></div>
+<details id="trace"><summary>تفاصيل التنفيذ</summary><div id="traceBody"></div></details>
+<button id="again" class="primary full back">تحليل آخر</button>
+</section>
+<p id="error" role="alert" hidden></p>
+</div>
+<aside>
+<div class="privacy"><img src="/site/privacy.svg" alt=""><div><h2>بياناتك تبقى عندك</h2><p>يحلّل أمين الملف على جهازك. يظلّ الإرسال الخارجي معطّلًا، ويمكنك معاينة النص المجرّد من البيانات الخاصة.</p></div></div>
+<div class="card progress"><h2>مسار التحليل</h2>
+<ol><li><span>١</span><div>تجهيز البيانات<small>اختر الملف وحدّد طلبك</small></div></li><li><span>٢</span><div>مراجعة الخطة<small>أكّد المهمة وأدوار الأعمدة</small></div></li><li><span>٣</span><div>التحقق والتنفيذ<small>نتيجة محلية أو معاينة النص المجرّد</small></div></li></ol></div>
+</aside></div>
+<footer><span>أمين &nbsp; · &nbsp; بيئة محلية</span><bdi>Qwen2.5 1.5B &nbsp; / &nbsp; DPO &nbsp; / &nbsp; MLX 4-bit</bdi></footer>
+</main>
+<dialog id="dialog" aria-labelledby="dialogTitle">
+<div class="row"><h2 id="dialogTitle"><i data-icon="shield"></i> كيف يعمل أمين؟</h2><button class="icon" id="close" aria-label="إغلاق"><i data-icon="close"></i></button></div>
+<p>يقترح نموذج Qwen المحلي المدرّب باستخدام DPO مهمة التحليل. راجع الاقتراح واختر المهمة وأدوار الأعمدة، ثم يتحقق أمين من سياسة الخصوصية.</p>
+<p>يحسب المتوسط وعدد القيم الناقصة على جهازك. في مهام طلب الكود أو المشورة، يعرض النص المجرّد فقط. يحظر مشاركة الملف الخام.</p>
+<p>استُخدم Gemini لتقييم الإجابات على حالات تجريبية. لا يتصل به هذا الموقع.</p>
+</dialog>
+</body></html>

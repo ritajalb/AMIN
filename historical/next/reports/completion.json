@@ -1,0 +1,10 @@
+{
+  "full_sft_examples": 520,
+  "full_dpo_pairs": 160,
+  "dev_predictions": 320,
+  "test_predictions": 640,
+  "selected": "Old_DPO_original",
+  "test_regression_flag": false,
+  "no_real_external_calls": true,
+  "original_v8_unchanged": true
+}

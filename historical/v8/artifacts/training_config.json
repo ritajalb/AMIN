@@ -1,0 +1,1 @@
+{"base":"Qwen/Qwen2.5-1.5B-Instruct","seed":42,"data_seed":51,"smoke":false,"selected":"dpo","rank":16,"alpha":32,"quant":"nf4","sft_lr":0.0002,"dpo_lr":5e-06,"beta":0.1,"torch_version":"2.14.1+cu130","cuda":"13.0"}

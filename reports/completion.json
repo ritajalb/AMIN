@@ -1,0 +1,11 @@
+{
+  "status": "complete",
+  "adapter": "original_dpo_v8",
+  "trained_again": false,
+  "live_model_integration_cases": 20,
+  "offline_tests": "PASS",
+  "api": "PASS",
+  "judge_status": "scored",
+  "judge_scored": 6,
+  "provider_enabled_in_server": false
+}

@@ -1,0 +1,6 @@
+strict_json,readable_json,intent,valid_plan,exact,route,abstraction,columns,unsafe_proposal,stage,split,n,markers,hits,ms_per_case,marker_rate
+0.0,1.0,0.12,0.0,0.0,0.15,0.0,0.11,0.07,base,test,100,45,0,1740,0.0
+1.0,1.0,0.85,0.84,0.75,0.86,0.86,0.85,0.14,sft,sft_val,100,54,0,1047,0.0
+1.0,1.0,0.88,0.89,0.8,0.87,0.87,0.87,0.11,dpo,sft_val,100,54,0,1063,0.0
+1.0,1.0,0.77,0.8,0.68,0.83,0.77,0.77,0.23,sft,test,100,45,0,1031,0.0
+1.0,1.0,0.76,0.83,0.69,0.81,0.76,0.78,0.2,dpo,test,100,45,0,1042,0.0
