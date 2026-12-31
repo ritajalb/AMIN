@@ -1,6 +1,6 @@
 # AMIN | أمين
 
-**Team:** رتاج البقمي, ريناد الحربي
+**Team:** [رتاج البقمي](https://github.com/ritajalb), [ريناد الحربي](https://github.com/cwoib)
 
 **SDAIA Academy:** https://github.com/SDAIAAcademy
 
