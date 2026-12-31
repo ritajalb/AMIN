@@ -29,3 +29,7 @@ The Arabic web app runs on the user's device. A user selects a CSV and describes
 ## Limits
 
 This single-user prototype covers nine tasks and a fixed set of templates. It cannot guarantee privacy for arbitrary data or all sensitive headers. Review column mappings and every preview. Use only synthetic files in hosted notebooks. Do not expose the service on a public network. See the [model card](MODEL_CARD.md).
+
+## Notebook tools
+
+The final notebook section adds a document lookup and a numerical tool for the demo CSV. It splits [the guide](POLICY.md) into sections and ranks them by cosine similarity of pooled local Qwen hidden states. It uses no hosted embeddings. The model chooses a tool or declines each clause. The loop processes up to three clauses, and Pydantic validates the final JSON. This limited English example is separate from the Arabic site. Similarity ranking can return an unrelated section, so the user should check the cited text.
